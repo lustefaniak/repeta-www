@@ -394,7 +394,7 @@ h3 + p { margin-top: var(--space-xs); }
   .steps li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: var(--space-md); }
   .steps li::before { grid-row: span 2; margin-bottom: 0; }
   .steps h3 { align-self: center; }
-  .phone { width: 240px; }
+  .phone { width: 240px; justify-self: center; text-align: center; }
   .round { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
   .round li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-md); align-items: center; }
   .round p { margin-top: 0; }
