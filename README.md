@@ -11,15 +11,15 @@ The page uses these files in `img/`:
 - `img/promo.mp4` is the full film with sound. The page plays it in a dialog when a visitor clicks "Obejrzyj film (30 s)".
 - `img/promo.pl.vtt` holds the Polish captions of the film.
 - `img/promo-teaser-1280.mp4` and `img/promo-teaser-640.mp4` are a short silent loop of three wide studio shots. The hero plays the 640 copy on phones. It does not play with reduced motion or with Save-Data.
-- `img/hero-*.webp` and `img/og.jpg` come from one frame of the render. `og.jpg` is the picture of a shared link.
+- The other pictures are stills rendered for the page, not frames of the film: `img/hero-*.webp`, `img/hero-phone-*.webp`, `img/round-*.webp` (the five steps of one question), `img/cast-astronaut-*.webp`, `img/finale-*.webp` and `img/og.jpg`, the picture of a shared link. They have no motion blur and no captions.
 
 To replace the film with a new render, run these commands from the repository root.
-`SRC` is the new film. `WORK` is the folder with the frames of each shot that `tools/render-promo.mjs` in the app repository writes.
+`SRC` is the new film with its music. `WORK` is the folder with the frames of each shot that `tools/render-promo.mjs` in the app repository writes.
 
 ```sh
 SRC=/path/to/promo-final.mp4
 WORK=/path/to/promo/work
-ffmpeg -y -i "$SRC" -vf "scale=-2:'min(1080,ih)'" -c:v libx264 -preset slow -crf 23 -profile:v high -pix_fmt yuv420p \
+ffmpeg -y -i "$SRC" -vf "scale=-2:'min(1080,ih)'" -c:v libx264 -preset slow -crf 32 -profile:v high -pix_fmt yuv420p \
   -c:a aac -b:a 128k -movflags +faststart img/promo.mp4
 for s in 1280:32 640:33; do
   w=${s%:*}; crf=${s#*:}
@@ -27,10 +27,32 @@ for s in 1280:32 640:33; do
     -filter_complex "[0][1][2]concat=n=3:v=1,scale=$w:-2,format=yuv420p" -c:v libx264 -preset slow -crf "$crf" -profile:v high -an \
     -movflags +faststart "img/promo-teaser-$w.mp4"
 done
-magick "$WORK/question/f0001.png" -alpha off -gravity center -crop 1920x1008+0+0 +repage -resize 1200x630 -quality 82 -strip img/og.jpg
-for w in 640 960 1600; do magick "$WORK/question/f0001.png" -alpha off -resize ${w}x -quality 80 img/hero-$w.webp; done
-for w in 640 960; do magick "$WORK/question/f0090.png" -alpha off -gravity center -crop 1440x1080+0+0 +repage -resize ${w}x -quality 80 img/hero-phone-$w.webp; done
 ```
+
+To make the pictures again, render the stills in the app repository with `node tools/render-promo.mjs <out> --page`. They go to `<out>/page/`. The answer boards of step 2 are the pieces of the film's peek, in `$WORK/peek/` (render the film first). Then run these commands from the repository root:
+
+```sh
+P=/path/to/out/page
+PEEK=$WORK/peek
+magick "$P/round-board.png" -modulate 80 \
+  \( "$PEEK/question.png" -resize 1060x \) -gravity north -geometry +0+150 -composite \
+  \( "$PEEK/blue.png" -resize 520x \) -gravity northwest -geometry +36+660 -composite \
+  \( "$PEEK/orange.png" -resize 520x \) -gravity northwest -geometry +596+660 -composite \
+  \( "$PEEK/yellow.png" -resize 520x \) -gravity northwest -geometry +596+900 -composite \
+  \( "$PEEK/lit.png" -resize 676x \) -gravity northwest -geometry -42+849 -composite \
+  "$P/round-board-peek.png"
+for w in 640 960 1600; do magick "$P/hero.png" -alpha off -resize ${w}x -quality 80 img/hero-$w.webp; done
+for w in 640 960; do magick "$P/hero-phone.png" -alpha off -resize ${w}x -quality 80 img/hero-phone-$w.webp; done
+for n in question think right wrong; do
+  for w in 480 864; do magick "$P/round-$n.png" -alpha off -resize ${w}x -quality 80 img/round-$n-$w.webp; done
+done
+for w in 480 864; do magick "$P/round-board-peek.png" -alpha off -resize ${w}x -quality 80 img/round-board-$w.webp; done
+for w in 640 960 1440; do magick "$P/cast-astronaut.png" -alpha off -resize ${w}x -quality 80 img/cast-astronaut-$w.webp; done
+for w in 640 960; do magick "$P/finale.png" -alpha off -resize ${w}x -quality 80 img/finale-$w.webp; done
+magick "$P/hero.png" -alpha off -gravity center -crop 2560x1344+0+0 +repage -resize 1200x630 -quality 82 -strip img/og.jpg
+```
+
+If a picture changes what it shows, change its `alt` text in `index.html` too.
 
 Keep `img/promo.mp4` below about 8 MB, the 1280 teaser below about 1.3 MB and `og.jpg` below 300 KB. If a file is larger, increase `-crf` (or decrease `-quality`) by 1 or 2.
 
