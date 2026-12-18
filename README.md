@@ -10,22 +10,24 @@ The page uses these files in `img/`:
 
 - `img/promo.mp4` is the full film with sound. The page plays it in a dialog when a visitor clicks "Obejrzyj film (30 s)".
 - `img/promo.pl.vtt` holds the Polish captions of the film.
-- `img/promo-teaser-1280.mp4` and `img/promo-teaser-640.mp4` are a short silent loop of three wide studio shots. The hero plays the 640 copy on phones. It does not play with reduced motion or with Save-Data.
+- `img/promo-teaser-1280.mp4` and `img/promo-teaser-640.mp4` are a short silent loop: two seconds from the camera and the moment of the hero picture, then three wide studio shots. So the poster and the first frame of the teaser are the same picture, and the hero does not jump when the teaser starts. The hero plays the 640 copy on phones. It does not play with reduced motion or with Save-Data.
 - The other pictures are stills rendered for the page, not frames of the film: `img/hero-*.webp`, `img/hero-phone-*.webp`, `img/round-*.webp` (the five steps of one question), `img/cast-astronaut-*.webp`, `img/finale-*.webp` and `img/og.jpg`, the picture of a shared link. They have no motion blur and no captions.
 
 To replace the film with a new render, run these commands from the repository root.
-`SRC` is the new film with its music. `WORK` is the folder with the frames of each shot that `tools/render-promo.mjs` in the app repository writes.
+`SRC` is the new film with its music. `WORK` is the folder with the frames of each shot that `tools/render-promo.mjs` in the app repository writes. `HERO` is the start of the teaser, from `node tools/render-promo.mjs <out> --teaser` (it goes to `<out>/teaser/hero/`).
 
 ```sh
 SRC=/path/to/promo-final.mp4
 WORK=/path/to/promo/work
+HERO=/path/to/out/teaser/hero
 ffmpeg -y -i "$SRC" -vf "scale=-2:'min(1080,ih)'" -c:v libx264 -preset slow -crf 32 -profile:v high -pix_fmt yuv420p \
   -c:a aac -b:a 128k -movflags +faststart img/promo.mp4
-for s in 1280:32 640:33; do
+for s in 1280:33 640:33; do
   w=${s%:*}; crf=${s#*:}
-  ffmpeg -y -framerate 30 -i "$WORK/question/f%04d.png" -framerate 30 -i "$WORK/reveal/f%04d.png" -framerate 30 -i "$WORK/open/f%04d.png" \
-    -filter_complex "[0][1][2]concat=n=3:v=1,scale=$w:-2,format=yuv420p" -c:v libx264 -preset slow -crf "$crf" -profile:v high -an \
-    -movflags +faststart "img/promo-teaser-$w.mp4"
+  ffmpeg -y -framerate 30 -pattern_type glob -i "$HERO/f*.png" -framerate 30 -i "$WORK/question/f%04d.png" \
+    -framerate 30 -i "$WORK/reveal/f%04d.png" -framerate 30 -i "$WORK/open/f%04d.png" \
+    -filter_complex "[0]scale=$w:-2,setsar=1[a];[1]scale=$w:-2,setsar=1[b];[2]scale=$w:-2,setsar=1[c];[3]scale=$w:-2,setsar=1[d];[a][b][c][d]concat=n=4:v=1,format=yuv420p" \
+    -c:v libx264 -preset slow -crf "$crf" -profile:v high -an -movflags +faststart "img/promo-teaser-$w.mp4"
 done
 ```
 
@@ -42,7 +44,8 @@ magick "$P/round-board.png" -modulate 80 \
   \( "$PEEK/lit.png" -resize 676x \) -gravity northwest -geometry -42+849 -composite \
   "$P/round-board-peek.png"
 for w in 640 960 1600; do magick "$P/hero.png" -alpha off -resize ${w}x -quality 80 img/hero-$w.webp; done
-for w in 640 960; do magick "$P/hero-phone.png" -alpha off -resize ${w}x -quality 80 img/hero-phone-$w.webp; done
+# The phone's hero is the middle of the hero at 4:3, as the page crops the teaser there.
+for w in 640 960; do magick "$P/hero.png" -alpha off -gravity center -crop 1920x1440+0+0 +repage -resize ${w}x -quality 80 img/hero-phone-$w.webp; done
 for n in question think right wrong; do
   for w in 480 864; do magick "$P/round-$n.png" -alpha off -resize ${w}x -quality 80 img/round-$n-$w.webp; done
 done
