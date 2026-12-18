@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta name="robots" content="noindex" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Repeta</title>
+    <meta name="description" content="Teleturniej dla całej rodziny: quizy i powtórki dla dzieci, na brzęczykach Buzz!, telefonach i laptopach." />
+    <meta property="og:image" content="https://www.repeta.it/img/promo-poster.jpg" />
+    <meta name="theme-color" content="#170a2e" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400..800&family=JetBrains+Mono:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header class="container nav">
+      <a class="wordmark" href="/">
+        <span class="caps" aria-hidden="true">
+          <span class="cap cap-red"></span><span class="cap cap-blue"></span><span class="cap cap-orange"></span><span class="cap cap-green"></span><span class="cap cap-yellow"></span>
+        </span>
+        Repeta
+      </a>
+      <a class="play play-sm" href="https://app.repeta.it/">Zagraj</a>
+    </header>
+
+    <main>
+      <div class="container hero">
+        <div>
+          <h1>Teleturniej dla całej rodziny</h1>
+          <p class="lead">Gracie na brzęczykach Buzz!, telefonach i laptopie. Pytania czyta głos, więc najmłodsi nie muszą czytać.</p>
+          <a class="play" href="https://app.repeta.it/">Zagraj</a>
+        </div>
+        <figure class="film">
+          <video id="film" controls playsinline preload="none" poster="img/promo-poster.jpg" width="960" height="540" aria-label="Film o grze Repeta">
+            <source src="img/promo.mp4" type="video/mp4" />
+          </video>
+          <button class="film-play" type="button" hidden>
+            <span class="film-dome" aria-hidden="true"></span>
+            Obejrzyj film z dźwiękiem
+          </button>
+        </figure>
+      </div>
+
+      <section class="container" aria-labelledby="studio">
+        <div class="head">
+          <h2 id="studio">Studio z klocków</h2>
+          <p class="lead">Na telewizorze gra wygląda jak teleturniej. Każdy gracz stoi przy swoim pulpicie z czerwonym przyciskiem, prowadzący czeka obok, a kamera jeździ po studiu.</p>
+        </div>
+        <div class="studio">
+          <figure class="shot studio-main">
+            <img src="img/studio-pitch-960.webp" srcset="img/studio-pitch-640.webp 640w, img/studio-pitch-960.webp 960w" sizes="(max-width: 60rem) 100vw, 60vw" width="960" height="540" loading="lazy" alt="Studio z klocków na boisku: cztery postacie przy kolorowych pulpitach, na dużym ekranie napis „Dobrze!”." />
+          </figure>
+          <article class="tile studio-cast">
+            <figure class="shot">
+              <img src="img/cast-knight-960.webp" srcset="img/cast-knight-640.webp 640w, img/cast-knight-960.webp 960w" sizes="(max-width: 60rem) 100vw, 30vw" width="960" height="540" loading="lazy" alt="Rycerz z klocków przy pulpicie, przed nim czerwony przycisk." />
+            </figure>
+            <h3>Każdy ma swoją postać</h3>
+            <p>Rycerz, astronautka, perkusista, gracz i inni. Cieszą się z dobrej odpowiedzi i smucą przy złej.</p>
+          </article>
+          <article class="tile studio-cast">
+            <figure class="shot">
+              <img src="img/cast-desk-960.webp" srcset="img/cast-desk-640.webp 640w, img/cast-desk-960.webp 960w" sizes="(max-width: 60rem) 100vw, 30vw" width="960" height="540" loading="lazy" alt="Dwie postacie z klocków z bliska, rycerz i chłopak w czerwonym stroju, przy różowym przycisku." />
+            </figure>
+            <h3>Kamera pokazuje, kto trafił</h3>
+            <p>Po każdym pytaniu kamera podjeżdża do pulpitów z dobrą odpowiedzią. Na koniec zwycięzca skacze na podium.</p>
+          </article>
+        </div>
+
+        <h3 class="scenes-title">Każda gra w innym studiu</h3>
+        <ul class="scenes">
+          <li>
+            <figure class="shot"><img src="img/studio-festival-640.webp" srcset="img/studio-festival-640.webp 640w, img/studio-festival-960.webp 960w" sizes="(max-width: 40rem) 50vw, 25vw" width="960" height="540" loading="lazy" alt="Jarmark w wiosce z klocków, przed ekranem pulpity graczy." /></figure>
+            <p>Jarmark</p>
+          </li>
+          <li>
+            <figure class="shot"><img src="img/studio-marquee-640.webp" srcset="img/studio-marquee-640.webp 640w, img/studio-marquee-960.webp 960w" sizes="(max-width: 40rem) 50vw, 25vw" width="960" height="540" loading="lazy" alt="Scena z łukiem pełnym żarówek, na ekranie „Pytanie 3 z 10”." /></figure>
+            <p>Scena</p>
+          </li>
+          <li>
+            <figure class="shot"><img src="img/studio-castle-640.webp" srcset="img/studio-castle-640.webp 640w, img/studio-castle-960.webp 960w" sizes="(max-width: 40rem) 50vw, 25vw" width="960" height="540" loading="lazy" alt="Sala w zamku z czerwonym dywanem, ekran w kamiennej ramie, na nim „Pytanie 10 z 10”." /></figure>
+            <p>Zamek</p>
+          </li>
+          <li>
+            <figure class="shot"><img src="img/studio-treehouse-640.webp" srcset="img/studio-treehouse-640.webp 640w, img/studio-treehouse-960.webp 960w" sizes="(max-width: 40rem) 50vw, 25vw" width="960" height="540" loading="lazy" alt="Domek na drzewie z grzybami, lampkami i wodospadem." /></figure>
+            <p>Domek na drzewie</p>
+          </li>
+        </ul>
+        <p class="note scenes-note">Studio widać na dużym ekranie, na laptopie albo telewizorze. Na telefonie jest samo pytanie i kolorowe przyciski.</p>
+      </section>
+
+      <section class="container" aria-labelledby="na-czym">
+        <div class="head">
+          <h2 id="na-czym">Każdy gra na tym, co ma</h2>
+          <p class="lead">Brzęczyk i telefon mają w grze równe szanse.</p>
+        </div>
+        <div class="bento">
+          <article class="tile tile-phone">
+            <figure class="shot">
+              <img src="img/telefon.jpg" width="780" height="1688" loading="lazy" alt="Ta sama gra na telefonie: pytanie „lew”, cztery zwierzęta i na dole pięć kolorowych przycisków." />
+            </figure>
+            <div>
+              <h3>Telefon</h3>
+              <p>Zeskanuj kod QR z ekranu i grasz. Dołączysz nawet w trakcie gry.</p>
+            </div>
+          </article>
+          <article class="tile tile-buzz">
+            <div class="big-caps" aria-hidden="true">
+              <span class="cap cap-red"></span><span class="cap cap-blue"></span><span class="cap cap-orange"></span><span class="cap cap-green"></span><span class="cap cap-yellow"></span>
+            </div>
+            <div>
+              <h3>Brzęczyki Buzz!</h3>
+              <p>Bezprzewodowe brzęczyki z PlayStation. Odbiornik podłączasz do USB, grę otwierasz w Chrome.</p>
+              <p class="note">Tylko baterie alkaliczne, na akumulatorkach brzęczyki nie działają.</p>
+            </div>
+          </article>
+          <article class="tile tile-screen">
+            <h3>Laptop albo telewizor</h3>
+            <p>Otwierasz grę w przeglądarce, a pytania widzi cały pokój.</p>
+          </article>
+          <article class="tile tile-count">
+            <p class="figure-big">4+</p>
+            <p>Brzęczyki są cztery, graczy może być więcej. Reszta gra na telefonach.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="container" aria-labelledby="dla-kogo">
+        <div class="switch-head">
+          <h2 id="dla-kogo">Dla małych i dużych</h2>
+          <p class="lead">Pytania czyta głos, a każda odpowiedź ma kolor przycisku. Nie trzeba umieć czytać.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Przykładowa talia" hidden>
+          <button class="tab" role="tab" id="tab-zwierzaki" aria-controls="stan-zwierzaki" aria-selected="true" type="button">Zwierzaki</button>
+          <button class="tab" role="tab" id="tab-tabliczka" aria-controls="stan-tabliczka" aria-selected="false" type="button" tabindex="-1">Mnożenie</button>
+        </div>
+        <figure class="state" id="stan-zwierzaki" role="tabpanel" aria-labelledby="tab-zwierzaki">
+          <div class="shot">
+            <img src="img/wynik.jpg" width="1600" height="1000" loading="lazy" alt="Wynik pytania „wilk”: dobra odpowiedź jest podświetlona, przy każdej odpowiedzi widać twarze graczy, którzy ją wybrali, a punkty lecą do ich kart." />
+          </div>
+          <figcaption>Po każdym pytaniu widać, kto co wybrał.</figcaption>
+        </figure>
+        <figure class="state" id="stan-tabliczka" role="tabpanel" aria-labelledby="tab-tabliczka">
+          <div class="shot">
+            <img src="img/tabliczka.jpg" width="1600" height="1000" loading="lazy" alt="Pytanie z tabliczki mnożenia: 4 × 8 i cztery odpowiedzi w kolorowych ramkach, 32, 28, 36 i 24." />
+          </div>
+          <figcaption>Dla starszych: tabliczka mnożenia i trudniejsze talie.</figcaption>
+        </figure>
+      </section>
+
+      <section class="container" aria-labelledby="jak-gracie">
+        <div class="rows-wrap">
+          <div class="head">
+            <h2 id="jak-gracie">Tryby gry</h2>
+          </div>
+          <ul class="rows">
+            <li><h3>Gramy</h3><p>10 punktów za dobrą odpowiedź. Za błąd nic nie tracisz.</p></li>
+            <li><h3>Hardcore</h3><p>Szybciej znaczy więcej punktów. Za błąd tracisz podwójnie.</p></li>
+            <li><h3>Drużyny</h3><p>Dwie drużyny. Rodzic gra w parze z najmłodszym.</p></li>
+            <li><h3>Nauka w pojedynkę</h3><p>Ćwiczenie w pojedynkę. Trudne pytania wracają częściej.</p></li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="container footer">
+      <figure class="shot footer-shot">
+        <img src="img/studio-finale-960.webp" srcset="img/studio-finale-640.webp 640w, img/studio-finale-960.webp 960w" sizes="(max-width: 60rem) 100vw, 960px" width="960" height="540" loading="lazy" alt="Koniec gry: konfetti nad sceną, postacie na podium, na ekranie „Brawo!”." />
+      </figure>
+      <p class="statement">Otwórz grę na telewizorze. Reszta dołączy telefonem.</p>
+      <a class="play" href="https://app.repeta.it/">Zagraj</a>
+      <p class="legal">Buzz! to znak towarowy Sony Interactive Entertainment. Repeta nie jest związana z Sony. Gra działa na <a href="https://app.repeta.it/">app.repeta.it</a>.</p>
+    </footer>
+
+    <script>
+      (() => {
+        const video = document.getElementById("film");
+        const button = document.querySelector(".film-play");
+        if (!video || !button) return;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // A short silent loop until someone asks for the film with sound.
+        video.controls = false;
+        video.muted = true;
+        video.loop = true;
+        video.preload = "auto";
+        video.src = "img/promo-teaser.mp4";
+        video.play().catch(() => {});
+        button.hidden = false;
+        const full = () => {
+          button.hidden = true;
+          video.loop = false;
+          video.src = "img/promo.mp4";
+          video.muted = false;
+          video.controls = true;
+          video.play().catch(() => {});
+        };
+        button.addEventListener("click", full);
+        video.addEventListener("click", () => {
+          if (!video.controls) full();
+        });
+      })();
+      (() => {
+        const tabs = document.querySelector(".tabs");
+        if (!tabs) return;
+        const buttons = [...tabs.querySelectorAll(".tab")];
+        const show = (picked) => {
+          for (const b of buttons) {
+            const on = b === picked;
+            b.setAttribute("aria-selected", String(on));
+            b.tabIndex = on ? 0 : -1;
+            document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+          }
+        };
+        tabs.hidden = false;
+        show(buttons[0]);
+        tabs.addEventListener("click", (e) => {
+          const b = e.target.closest(".tab");
+          if (b) show(b);
+        });
+        tabs.addEventListener("keydown", (e) => {
+          const i = buttons.indexOf(document.activeElement);
+          if (i < 0 || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+          const next = buttons[(i + (e.key === "ArrowRight" ? 1 : buttons.length - 1)) % buttons.length];
+          next.focus();
+          show(next);
+        });
+      })();
+    </script>
+  </body>
+</html>
