@@ -322,7 +322,17 @@
           teaser.hidden = false;
           teaser.addEventListener("playing", () => teaser.classList.add("is-on"), { once: true });
           pause.hidden = false;
-          const play = () => teaser.play().catch(() => {});
+          // iOS refuses to start a video on its own in Low Power Mode. Then
+          // the first touch or scroll on the page starts it.
+          const play = () =>
+            teaser.play().catch(() => {
+              const retry = () => {
+                if (!stopped && !dialog?.open) teaser.play().catch(() => {});
+              };
+              for (const type of ["touchstart", "scroll", "pointerdown"]) {
+                addEventListener(type, retry, { once: true, passive: true });
+              }
+            });
           pause.addEventListener("click", () => {
             stopped = !stopped;
             if (stopped) teaser.pause();
