@@ -4,7 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Repeta</title>
-    <meta name="description" content="Quizy i powtórki dla dzieci, na brzęczykach Buzz!, telefonach i laptopach." />
+    <meta name="description" content="Teleturniej dla całej rodziny: quizy i powtórki dla dzieci, na brzęczykach Buzz!, telefonach i laptopach." />
+    <meta property="og:image" content="https://www.repeta.it/img/promo-poster.jpg" />
     <meta name="theme-color" content="#170a2e" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,14 +27,67 @@
     <main>
       <div class="container hero">
         <div>
-          <h1>Quiz na wieczór z rodziną</h1>
-          <p class="lead">Gracie na brzęczykach Buzz!, telefonach i laptopie. Najmłodsi nie muszą czytać.</p>
+          <h1>Teleturniej dla całej rodziny</h1>
+          <p class="lead">Gracie na brzęczykach Buzz!, telefonach i laptopie. Pytania czyta głos, więc najmłodsi nie muszą czytać.</p>
           <a class="play" href="https://app.repeta.it/">Zagraj</a>
         </div>
-        <figure class="shot">
-          <img src="img/pytanie.jpg" width="1600" height="1000" alt="Ekran gry: pytanie „krowa” i cztery obrazki zwierząt w kolorowych ramkach, niebieskiej, pomarańczowej, zielonej i żółtej. Na górze trzech graczy z punktami." />
+        <figure class="film">
+          <video id="film" controls playsinline preload="none" poster="img/promo-poster.jpg" width="960" height="540" aria-label="Film o grze Repeta">
+            <source src="img/promo.mp4" type="video/mp4" />
+          </video>
+          <button class="film-play" type="button" hidden>
+            <span class="film-dome" aria-hidden="true"></span>
+            Obejrzyj film z dźwiękiem
+          </button>
         </figure>
       </div>
+
+      <section class="container" aria-labelledby="studio">
+        <div class="head">
+          <h2 id="studio">Studio z klocków</h2>
+          <p class="lead">Na telewizorze gra wygląda jak teleturniej. Każdy gracz stoi przy swoim pulpicie z czerwonym przyciskiem, prowadzący czeka obok, a kamera jeździ po studiu.</p>
+        </div>
+        <div class="studio">
+          <figure class="shot studio-main">
+            <img src="img/studio-pitch-960.webp" srcset="img/studio-pitch-640.webp 640w, img/studio-pitch-960.webp 960w" sizes="(max-width: 60rem) 100vw, 60vw" width="960" height="540" loading="lazy" alt="Studio z klocków na boisku: cztery postacie przy kolorowych pulpitach, na dużym ekranie napis „Dobrze!”." />
+          </figure>
+          <article class="tile studio-cast">
+            <figure class="shot">
+              <img src="img/cast-knight-960.webp" srcset="img/cast-knight-640.webp 640w, img/cast-knight-960.webp 960w" sizes="(max-width: 60rem) 100vw, 30vw" width="960" height="540" loading="lazy" alt="Rycerz z klocków przy pulpicie, przed nim czerwony przycisk." />
+            </figure>
+            <h3>Każdy ma swoją postać</h3>
+            <p>Rycerz, piłkarz, astronauta i inni. Cieszą się z dobrej odpowiedzi i smucą przy złej.</p>
+          </article>
+          <article class="tile studio-cast">
+            <figure class="shot">
+              <img src="img/cast-desk-960.webp" srcset="img/cast-desk-640.webp 640w, img/cast-desk-960.webp 960w" sizes="(max-width: 60rem) 100vw, 30vw" width="960" height="540" loading="lazy" alt="Dwie postacie z klocków z bliska, rycerz i chłopak w czerwonym stroju, przy różowym przycisku." />
+            </figure>
+            <h3>Kamera pokazuje, kto trafił</h3>
+            <p>Po każdym pytaniu kamera podjeżdża do pulpitów z dobrą odpowiedzią. Na koniec zwycięzca skacze na podium.</p>
+          </article>
+        </div>
+
+        <h3 class="scenes-title">Każda gra w innym studiu</h3>
+        <ul class="scenes">
+          <li>
+            <figure class="shot"><img src="img/studio-festival-640.webp" srcset="img/studio-festival-640.webp 640w, img/studio-festival-960.webp 960w" sizes="(max-width: 40rem) 50vw, 25vw" width="960" height="540" loading="lazy" alt="Jarmark w wiosce z klocków, przed ekranem pulpity graczy." /></figure>
+            <p>Jarmark</p>
+          </li>
+          <li>
+            <figure class="shot"><img src="img/studio-marquee-640.webp" srcset="img/studio-marquee-640.webp 640w, img/studio-marquee-960.webp 960w" sizes="(max-width: 40rem) 50vw, 25vw" width="960" height="540" loading="lazy" alt="Scena z łukiem pełnym żarówek, na ekranie „Pytanie 3 z 10”." /></figure>
+            <p>Scena</p>
+          </li>
+          <li>
+            <figure class="shot"><img src="img/studio-castle-640.webp" srcset="img/studio-castle-640.webp 640w, img/studio-castle-960.webp 960w" sizes="(max-width: 40rem) 50vw, 25vw" width="960" height="540" loading="lazy" alt="Sala w zamku z czerwonym dywanem, ekran w kamiennej ramie, na nim „Pytanie 10 z 10”." /></figure>
+            <p>Zamek</p>
+          </li>
+          <li>
+            <figure class="shot"><img src="img/studio-treehouse-640.webp" srcset="img/studio-treehouse-640.webp 640w, img/studio-treehouse-960.webp 960w" sizes="(max-width: 40rem) 50vw, 25vw" width="960" height="540" loading="lazy" alt="Domek na drzewie z grzybami, lampkami i wodospadem." /></figure>
+            <p>Domek na drzewie</p>
+          </li>
+        </ul>
+        <p class="note scenes-note">Studio widać na dużym ekranie, na laptopie albo telewizorze. Na telefonie jest samo pytanie i kolorowe przyciski.</p>
+      </section>
 
       <section class="container" aria-labelledby="na-czym">
         <div class="head">
@@ -111,12 +165,41 @@
     </main>
 
     <footer class="container footer">
+      <figure class="shot footer-shot">
+        <img src="img/studio-finale-960.webp" srcset="img/studio-finale-640.webp 640w, img/studio-finale-960.webp 960w" sizes="(max-width: 60rem) 100vw, 960px" width="960" height="540" loading="lazy" alt="Koniec gry: konfetti nad sceną, postacie na podium, na ekranie „Brawo!”." />
+      </figure>
       <p class="statement">Otwórz grę na telewizorze. Reszta dołączy telefonem.</p>
       <a class="play" href="https://app.repeta.it/">Zagraj</a>
       <p class="legal">Buzz! to znak towarowy Sony Interactive Entertainment. Repeta nie jest związana z Sony. Gra działa na <a href="https://app.repeta.it/">app.repeta.it</a>.</p>
     </footer>
 
     <script>
+      (() => {
+        const video = document.getElementById("film");
+        const button = document.querySelector(".film-play");
+        if (!video || !button) return;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // A short silent loop until someone asks for the film with sound.
+        video.controls = false;
+        video.muted = true;
+        video.loop = true;
+        video.preload = "auto";
+        video.src = "img/promo-teaser.mp4";
+        video.play().catch(() => {});
+        button.hidden = false;
+        const full = () => {
+          button.hidden = true;
+          video.loop = false;
+          video.src = "img/promo.mp4";
+          video.muted = false;
+          video.controls = true;
+          video.play().catch(() => {});
+        };
+        button.addEventListener("click", full);
+        video.addEventListener("click", () => {
+          if (!video.controls) full();
+        });
+      })();
       (() => {
         const tabs = document.querySelector(".tabs");
         if (!tabs) return;
